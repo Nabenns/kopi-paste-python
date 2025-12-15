@@ -28,10 +28,13 @@ pip3 install -r requirements.txt --break-system-packages
 # 5. Setup Environment Variables
 if [ ! -f .env ]; then
     echo -e "${GREEN}Creating .env file...${NC}"
-    echo "Please enter your Discord Bot Token:"
-    read -r DISCORD_TOKEN
+    echo "Please enter your SOURCE Bot Token (Bot in Source Server):"
+    read -r SOURCE_BOT_TOKEN
+    echo "Please enter your TARGET Bot Token (Bot in Target Server):"
+    read -r TARGET_BOT_TOKEN
     
-    echo "DISCORD_TOKEN=$DISCORD_TOKEN" > .env
+    echo "SOURCE_BOT_TOKEN=$SOURCE_BOT_TOKEN" > .env
+    echo "TARGET_BOT_TOKEN=$TARGET_BOT_TOKEN" >> .env
     echo ".env file created."
 else
     echo ".env file already exists."
